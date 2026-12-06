@@ -1,0 +1,202 @@
+Como instalar Linux diretamente no computador pelo Boot
+
+- Baixar o Linux
+
+Primeiro, você precisa baixar a imagem ISO do sistema operacional.
+
+Como você já utiliza Ubuntu, recomendo continuar com ele.
+
+Acesse o site oficial:
+Baixar Ubuntu DesktopBaixe a versão Desktop e aguarde o download terminar.
+
+- Baixar o Balena Etcher
+
+Agora precisamos preparar o pendrive para iniciar o computador.
+
+Acesse:
+Baixar Balena EtcherBaixe e instale o programa.
+
+- Criar o pendrive bootável
+
+Você precisará de um pendrive de pelo menos 8 GB.
+
+Conecte-o ao computador e abra o Balena Etcher.
+
+Siga estas etapas:
+1. Clique em Flash from file e selecione a ISO do Ubuntu.
+2. Clique em Select target e escolha seu pendrive.
+3. Clique em Flash para iniciar a gravação.
+Aguarde a conclusão.
+
+Atenção
+O pendrive será apagado durante esse processo.
+
+- Entrar na BIOS ou Boot Menu
+
+Agora vem a parte mais importante.
+
+Com o pendrive conectado, reinicie o computador.
+
+Durante a inicialização, pressione repetidamente a tecla correspondente ao Boot Menu.
+
+As teclas mais comuns são:
+- F12
+- F11
+- F9
+- F8
+- ESC
+Isso depende do fabricante da placa-mãe ou do notebook.
+
+Quando aparecer a lista de dispositivos, selecione seu pendrive, preferencialmente a opção identificada como UEFI.
+
+- Iniciar o instalador do Ubuntu
+
+Depois de selecionar o pendrive, o computador iniciará o ambiente de instalação do Ubuntu.
+
+Escolha a opção de instalar o Ubuntu.
+
+Em seguida, configure o idioma, teclado, conexão com a internet e demais opções solicitadas.
+
+- Escolher onde instalar o Linux
+
+Aqui você precisa decidir como deseja utilizar o computador.
+
+Opção 1 — Apagar o disco e instalar Ubuntu
+
+O Ubuntu ocupará o disco selecionado e substituirá o sistema operacional existente.
+
+Atenção: isso apaga os arquivos e o sistema que já estão nesse disco.
+
+Opção 2 — Instalar Ubuntu junto com Windows
+
+Permite manter os dois sistemas operacionais no computador. Quando ligar a máquina, você poderá escolher qual deseja iniciar, caso o instalador ofereça essa opção.
+
+Se não aparecer essa opção, pode ser necessário preparar as partições manualmente.
+
+- Finalizar a instalação
+
+Depois de escolher o disco e confirmar as configurações, o instalador começará a copiar os arquivos e configurar o sistema.
+
+Quando terminar, reinicie o computador e retire o pendrive quando solicitado.
+
+- Como instalar Linux: pendrive com Etcher ou VirtualBox?
+
+Existem duas maneiras comuns de instalar e utilizar o Linux: por meio de um pendrive bootável, utilizando o Balena Etcher, ou por meio de uma máquina virtual, utilizando o VirtualBox.
+A principal diferença é que, com o pendrive, você pode instalar o Linux diretamente no computador. Já com o VirtualBox, você consegue executar o Linux dentro de outro sistema operacional, sem precisar
+substituir o sistema principal.
+
+- Instalação pelo pendrive utilizando Balena Etcher
+
+Essa opção é conhecida como instalação por pendrive bootável.
+
+O Balena Etcher é um programa que grava a imagem ISO do Linux em um pendrive, preparando-o para iniciar o computador e instalar o sistema operacional.
+
+O que você precisa?
+- Um pendrive de pelo menos 8 GB.
+- Uma imagem ISO de uma distribuição Linux.
+- O programa Balena Etcher.
+- Um computador.
+
+— Baixar o Linux
+
+Primeiro, você precisa baixar a imagem ISO da distribuição que deseja instalar.
+
+Como exemplo, vamos utilizar o Ubuntu.
+
+Site oficial: https://ubuntu.com/download/desktop
+
+— Baixar o Balena Etcher
+
+Acesse o site oficial:
+
+https://etcher.balena.io/
+
+Baixe o programa e faça a instalação no computador.
+
+— Preparar o pendrive
+
+Conecte o pendrive ao computador e abra o Balena Etcher.
+
+O programa possui três etapas principais:
+1. Flash from file: selecione a imagem ISO do Ubuntu que você baixou.
+2. Select target: escolha o pendrive que será utilizado.
+3. Flash: clique para iniciar a gravação.
+Aguarde até que o processo termine.
+
+Atenção: todo o conteúdo do pendrive selecionado será apagado. Confira cuidadosamente se escolheu o dispositivo correto.
+
+— Inicializar o computador pelo pendrive
+
+Depois de preparar o pendrive, reinicie o computador mantendo-o conectado.
+Você precisará acessar o menu de inicialização, conhecido como Boot Menu.
+Dependendo do fabricante, as teclas mais comuns são F12, F11, F9, Esc ou F8.
+Selecione o pendrive na lista de dispositivos de inicialização.
+
+— Instalar o Ubuntu
+
+Quando o computador iniciar pelo pendrive, aparecerá a tela inicial do Ubuntu.
+Você poderá escolher experimentar o Ubuntu sem instalar ou iniciar diretamente a instalação.
+Selecione a opção de instalação e siga as instruções, escolhendo idioma, teclado, conexão com a internet e configurações necessárias.
+Na etapa de armazenamento, tenha bastante atenção: instalar o Ubuntu apagando o disco inteiro pode remover o Windows e todos os seus arquivos.
+Se quiser manter o Windows, escolha uma opção de instalação em conjunto quando disponível ou faça um particionamento manual adequado. Faça backup antes de alterar as partições.
+Depois de concluir a instalação, reinicie o computador e retire o pendrive quando solicitado.
+Pronto! O Linux estará instalado diretamente no computador.
+
+- Instalação pelo VirtualBox
+
+O VirtualBox é um programa que permite criar máquinas virtuais dentro do seu computador.
+
+Uma máquina virtual funciona como se fosse outro computador, mas utiliza os recursos da máquina física, como memória RAM, processador e armazenamento.
+
+Por exemplo, você pode estar utilizando Windows e abrir uma máquina virtual com Ubuntu. Assim, consegue utilizar os dois sistemas ao mesmo tempo.
+
+O que você precisa?
+- Um computador com recursos suficientes.
+- VirtualBox instalado.
+- Uma imagem ISO do Linux.
+- Espaço livre no armazenamento.
+
+— Baixar o VirtualBox
+
+Acesse o site oficial:
+
+https://www.virtualbox.org/wiki/Downloads
+
+Baixe a versão correspondente ao sistema operacional do seu computador e faça a instalação normalmente.
+
+— Baixar a imagem ISO do Ubuntu
+
+Acesse:
+
+https://ubuntu.com/download/desktop
+
+Faça o download do arquivo ISO e salve-o em uma pasta de fácil acesso.
+
+— Criar uma máquina virtual
+
+Abra o VirtualBox e clique em Novo.
+Escolha um nome para sua máquina virtual, por exemplo, Ubuntu.
+Selecione a imagem ISO que você baixou e configure o tipo de sistema operacional como Linux e a versão correspondente ao Ubuntu de 64 bits.
+
+— Configurar os recursos
+
+Agora você precisa definir quanto dos recursos do seu computador serão utilizados pela máquina virtual.
+
+Como referência, pode começar com:
+- Memória RAM: 4 GB.
+- Processadores virtuais: 2.
+- Armazenamento virtual: 30 GB.
+Esses valores dependem da capacidade do seu computador. Não disponibilize todos os recursos para a máquina virtual, pois seu sistema principal também precisa funcionar.
+
+ — Iniciar a máquina virtual
+
+Depois de configurar tudo, clique em Iniciar.
+A máquina virtual inicializará utilizando a imagem ISO do Ubuntu, como se você tivesse ligado um computador novo.
+Aparecerá a tela de instalação do Ubuntu. Siga as instruções, escolha o idioma, configure o teclado e conclua a instalação no disco virtual.
+
+— Utilizar o Linux
+
+Depois da instalação, você poderá iniciar o Ubuntu dentro do VirtualBox sempre que quiser.
+Poderá abrir o terminal, instalar programas, executar comandos, criar usuários, configurar serviços e praticar administração de sistemas.
+Uma vantagem importante é que você pode fazer experimentos sem modificar diretamente o sistema operacional principal. Ainda assim, mantenha backups e tome cuidado com pastas compartilhadas e
+dispositivos conectados à máquina virtual.
