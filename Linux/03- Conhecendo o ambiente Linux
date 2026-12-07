@@ -1,0 +1,111 @@
+- Conhecendo o ambiente Linux
+
+O Linux é um sistema operacional de código aberto, utilizado em computadores pessoais, servidores, empresas, desenvolvimento de software, infraestrutura de redes e segurança da informação.
+
+Como você utiliza o Linux Mint 22.3 Zena, vamos conhecer os principais elementos do ambiente Linux, desde os conceitos básicos até recursos mais avançados.
+
+- Conhecendo a interface gráfica
+
+O Linux Mint utiliza o ambiente gráfico Cinnamon, que oferece uma experiência semelhante à do Windows.
+
+Seus principais elementos são:
+- Área de trabalho: espaço principal onde ficam arquivos e atalhos.
+- Menu de aplicativos: permite acessar os programas instalados.
+- Gerenciador de arquivos: permite organizar documentos e pastas.
+- Barra de tarefas: apresenta aplicativos abertos e atalhos.
+- Configurações do sistema: permite personalizar o computador.
+- Terminal: permite executar comandos diretamente no sistema.
+
+- Estrutura de diretórios do Linux
+
+O Linux possui uma estrutura hierárquica de arquivos e diretórios que começa na raiz /.
+
+Os principais diretórios são:
+- /: diretório raiz do sistema.
+- /home: armazena os arquivos pessoais dos usuários.
+- /root: diretório pessoal do administrador.
+- /etc: armazena arquivos de configuração.
+- /bin: contém comandos essenciais.
+- /usr: armazena programas e bibliotecas.
+- /var: armazena logs e dados variáveis.
+- /tmp: utilizado para arquivos temporários.
+- /boot: contém arquivos necessários para inicialização.
+- /dev: representa dispositivos do sistema.
+
+- Conhecendo o terminal Linux
+
+O terminal é uma das ferramentas mais importantes do Linux. Por meio dele, podemos administrar o sistema, instalar programas, gerenciar arquivos e configurar serviços.
+
+Alguns comandos fundamentais:
+Comando	Função
+pwd	Mostra o diretório atual
+ls	Lista arquivos e pastas
+cd	Navega entre diretórios
+mkdir	Cria diretórios
+touch	Cria arquivos
+cp	Copia arquivos
+mv	Move ou renomeia arquivos
+rm	Remove arquivos
+clear	Limpa o terminal
+whoami	Mostra o usuário atual
+uname -a	Mostra informações do kernel
+
+- Permissões de arquivos
+
+O Linux possui um sistema de permissões que controla quem pode acessar, modificar ou executar arquivos.
+
+Existem três permissões principais:
+- r (Read): leitura.
+- w (Write): escrita.
+- x (Execute): execução.
+Exemplo de utilização:
+chmod 755 arquivo.sh
+
+
+Esse comando define permissões de leitura, escrita e execução para o proprietário, e leitura e execução para os demais usuários.
+
+Outro comando importante é:
+sudo
+
+
+Ele permite executar comandos com privilégios administrativos.
+
+- Gerenciamento de programas
+
+No Linux Mint, podemos instalar programas pela interface gráfica ou pelo terminal.
+
+Principais comandos:
+
+Atualizar a lista de pacotes:
+sudo apt update
+
+
+Atualizar os programas instalados:
+sudo apt upgrade
+
+
+Instalar um programa:
+sudo apt install nome-do-programa
+
+
+Remover um programa:
+sudo apt remove nome-do-programa
+
+
+- Gerenciamento de processos
+
+Processos são programas que estão sendo executados pelo sistema operacional.
+
+Alguns comandos importantes:
+ps aux
+
+
+Lista os processos em execução.
+top
+
+
+Mostra os processos e o consumo de recursos em tempo real.
+kill PID
+
+
+Encerra um processo pelo seu identificador.
