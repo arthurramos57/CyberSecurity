@@ -1,0 +1,90 @@
+Instalação básica de programas no Linux
+
+No Linux, existem diferentes maneiras de instalar programas. Uma das mais simples é utilizar o Gerenciador de Aplicativos, que permite procurar, baixar, instalar e atualizar programas sem precisar utilizar comandos no terminal.
+
+Vamos utilizar o Ubuntu como referência, mas também vou explicar algumas diferenças para quem utiliza Linux Mint.
+
+- O que é o Gerenciador de Aplicativos do Linux?
+
+O Gerenciador de Aplicativos é uma ferramenta gráfica que permite instalar e remover programas de maneira simples.
+Ele funciona de forma semelhante à Microsoft Store do Windows ou à Play Store do Android.
+Por meio dele, você consegue pesquisar aplicativos, visualizar informações, verificar avaliações quando disponíveis, instalar programas e atualizar os aplicativos instalados.
+No Ubuntu, você encontra a loja de aplicativos chamada App Center (Central de Aplicativos).
+No Linux Mint, existe o Gerenciador de Aplicativos, conhecido como Software Manager.
+
+- Como utilizar?
+
+Primeiro, abra o menu de aplicativos do Linux e procure por Central de Aplicativos ou Gerenciador de Aplicativos.
+Depois, abra o programa e utilize a barra de pesquisa para encontrar o aplicativo desejado.
+Quando encontrar o programa, clique nele para visualizar suas informações.
+Em seguida, clique em Instalar e aguarde o processo terminar.
+Dependendo do aplicativo, o sistema poderá solicitar sua senha de administrador para autorizar a instalação.
+Depois disso, o programa estará disponível no menu de aplicativos do sistema.
+
+- Como instalar programas utilizando o Gerenciador de Aplicativos?
+
+Imagine que você deseja instalar o VLC Media Player, um programa utilizado para reproduzir vídeos e músicas.
+Abra o Gerenciador de Aplicativos e pesquise por VLC.
+Selecione o aplicativo nos resultados da pesquisa e clique em Instalar.
+Aguarde o download e a instalação serem concluídos.
+Depois, procure por VLC no menu de aplicativos e abra o programa normalmente.
+Esse mesmo procedimento pode ser utilizado para instalar diversos outros aplicativos disponíveis na loja.
+É importante lembrar que nem todos os programas existentes estão disponíveis no Gerenciador de Aplicativos. Alguns precisam ser instalados por outros métodos.
+
+- O que é um pacote .DEB?
+
+Um arquivo com extensão .deb é um pacote de instalação utilizado por distribuições Linux baseadas no Debian, como Ubuntu e Linux Mint.
+Ele funciona de maneira semelhante a um instalador .exe do Windows, embora os formatos sejam diferentes.
+Um pacote DEB pode conter os arquivos necessários para instalar determinado programa, informações sobre sua versão, identificação do desenvolvedor e dependências necessárias 
+para seu funcionamento.
+Por exemplo, quando você baixa um programa no formato .deb, pode instalar esse aplicativo diretamente no sistema, sem precisar procurar por ele na loja de aplicativos.
+É importante baixar esses pacotes de fontes confiáveis, preferencialmente dos sites oficiais dos desenvolvedores.
+
+- Como instalar um pacote .DEB sem utilizar comandos?
+
+A instalação de um pacote DEB pode ser realizada diretamente pela interface gráfica.
+Primeiro, acesse o site oficial do programa que deseja instalar.
+Procure pela opção de download para Linux e selecione o formato .deb, caso esteja disponível.
+Depois que o download terminar, abra a pasta Downloads do seu computador.
+Localize o arquivo baixado, que terá uma extensão .deb.
+Clique duas vezes sobre ele. Em sistemas compatíveis, será aberto um instalador gráfico, como o instalador de pacotes ou a Central de Aplicativos.
+Clique em Instalar, informe sua senha de administrador caso seja solicitada e aguarde a conclusão.
+Depois disso, o programa estará instalado e poderá ser aberto pelo menu de aplicativos.
+
+Atenção: alguns instaladores gráficos podem não resolver automaticamente todas as dependências. Se isso acontecer, será necessário utilizar outro método de instalação.
+
+- Como instalar o Google Chrome no Linux sem comandos?
+
+O Google Chrome pode ser instalado no Ubuntu e no Linux Mint diretamente pelo navegador, sem precisar utilizar o terminal.
+Siga o procedimento:
+
+Primeiro, abra o navegador que já está instalado no seu Linux.
+
+Acesse o site oficial:
+
+Baixar Google ChromeNa página, clique em Fazer o download do Chrome.
+
+Selecione a opção correspondente a distribuições Linux de 64 bits baseadas em Debian e Ubuntu, no formato .deb.
+
+Aceite os termos e inicie o download.
+
+Quando terminar, abra a pasta Downloads e localize o arquivo do Google Chrome.
+
+O arquivo normalmente terá um nome semelhante a google-chrome-stable_current_amd64.deb.
+
+Clique duas vezes sobre ele.
+
+A Central de Aplicativos ou o instalador de pacotes deverá abrir.
+
+Clique em Instalar e informe sua senha de administrador, caso seja solicitada.
+
+Aguarde a conclusão da instalação.
+
+Pronto! Agora você poderá encontrar o Google Chrome no menu de aplicativos do Linux e utilizá-lo normalmente.
+
+- Qual é a importância de aprender a instalar programas no Linux?
+
+Aprender a instalar programas é uma habilidade básica para qualquer pessoa que deseja trabalhar com Linux.
+Isso permite configurar o ambiente de trabalho, instalar ferramentas de desenvolvimento, utilizar navegadores, instalar editores de código e preparar o computador para diferentes atividades.
+Também é importante conhecer os formatos de instalação, principalmente os pacotes DEB, pois são bastante utilizados em distribuições baseadas no Debian.
+Com o tempo, você também aprenderá a instalar programas pelo terminal, utilizando ferramentas como APT, que permitem administrar os pacotes do sistema por meio de comandos.
