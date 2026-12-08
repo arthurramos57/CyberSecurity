@@ -1,0 +1,221 @@
+Instalação avançada de programas no Linux
+
+No Linux, existem diferentes maneiras de instalar, atualizar e remover programas. Podemos utilizar lojas de aplicativos, gerenciadores 
+de pacotes gráficos ou executar comandos diretamente pelo terminal.
+No Linux Mint 22.3 Zena, os principais métodos de instalação são o Gerenciador de Aplicativos, Synaptic, APT, APT-GET e DPKG.
+Neste conteúdo, vamos aprender a utilizar essas ferramentas na prática.
+
+- Como instalar programas no Linux?
+
+Existem três maneiras principais de instalar programas:
+- Gerenciador de Aplicativos: instalação por interface gráfica.
+- Synaptic: gerenciamento avançado de pacotes.
+- Terminal: instalação utilizando comandos.
+Cada método possui suas vantagens. O terminal, por exemplo, permite instalar e administrar programas de maneira rápida e eficiente.
+
+- Conhecendo o Synaptic
+
+O Synaptic é um gerenciador gráfico de pacotes que permite instalar, atualizar e remover programas no Linux.
+
+Com ele, podemos pesquisar pacotes disponíveis, verificar dependências e controlar instalações.
+
+Para instalar o Synaptic pelo terminal:
+sudo apt update
+sudo apt install synaptic -y
+
+Depois da instalação:
+
+1. Abra o menu de aplicativos.
+2. Pesquise por Synaptic.
+3. Abra o programa.
+4. Informe sua senha administrativa.
+5. Pesquise o programa desejado.
+6. Clique com o botão direito e selecione Marcar para instalação.
+7. Clique em Aplicar.
+3. Instalando o Chromium no Linux
+
+O Chromium é um navegador de código aberto que serve como base para diversos navegadores, incluindo o Google Chrome.
+
+Para instalar pelo terminal:
+sudo apt update
+sudo apt install chromium -y
+
+No Linux Mint, o pacote Chromium pode ser disponibilizado por meio dos repositórios configurados pela distribuição.
+
+Para verificar a instalação:
+chromium --version
+
+- Instalando programas utilizando APT
+
+O APT (Advanced Package Tool) é um sistema de gerenciamento de pacotes utilizado em distribuições baseadas no Debian e Ubuntu.
+
+Ele permite instalar, atualizar, pesquisar e remover programas diretamente pelo terminal.
+
+Principais comandos:
+
+Comando	Função
+sudo apt update	Atualiza a lista de pacotes
+sudo apt upgrade	Atualiza os programas
+sudo apt install	Instala programas
+sudo apt remove	Remove programas
+sudo apt purge	Remove programas e configurações do pacote
+apt search	Pesquisa programas
+apt show	Exibe informações sobre pacotes
+sudo apt clean	Limpa o cache de pacotes baixados
+sudo apt autoremove	Remove dependências que não são mais necessárias
+
+Exemplo de instalação:
+sudo apt install nome-do-programa
+
+- Qual é a diferença entre APT e APT-GET?
+
+Os dois comandos são utilizados para gerenciar pacotes no Linux, mas possuem diferenças.
+APT	APT-GET
+Interface mais moderna	Ferramenta tradicional
+Saída mais amigável	Saída mais técnica
+Indicada para uso interativo	Indicada para scripts e automações
+Agrupa funcionalidades de ferramentas APT	Focado em operações de gerenciamento de pacotes
+
+Exemplo com APT:
+sudo apt install htop
+
+Exemplo com APT-GET:
+sudo apt-get install htop
+
+Ambos realizam a instalação do programa.
+
+- Instalando o htop pelo terminal
+
+O htop é uma ferramenta de monitoramento de processos e recursos do sistema Linux.
+
+Com ele, podemos acompanhar:
+
+- Consumo de CPU.
+- Uso da memória RAM.
+- Processos em execução.
+- Consumo de recursos por processo.
+- Tempo de atividade do sistema.
+
+Para instalar:
+sudo apt update
+sudo apt install htop -y
+
+
+Para executar:
+
+htop
+Para sair da ferramenta, pressione F10 ou q.
+O htop é muito utilizado por administradores de sistemas para acompanhar o desempenho do computador e identificar processos que consomem muitos recursos.
+
+- Instalando o Visual Studio Code pelo pacote DEB
+
+O Visual Studio Code é um editor de código-fonte utilizado no desenvolvimento de aplicações e projetos de programação.
+
+Uma maneira de instalá-lo no Linux Mint é baixando o pacote .deb diretamente do site oficial da Microsoft.
+
+Passo a passo:
+
+- Acesse o site oficial: Visual Studio Code.
+- Clique em Download.
+- Escolha a versão .deb.
+- Selecione a arquitetura correspondente ao seu computador, normalmente x64.
+- Aguarde o download.
+
+Depois, abra o terminal e acesse a pasta Downloads:
+cd ~/Downloads
+
+Confira os arquivos:
+ls
+
+Instale o pacote:
+sudo apt install ./code_*.deb
+
+Outra possibilidade é utilizar o DPKG:
+sudo dpkg --install code_*.deb
+
+Se houver dependências pendentes, execute:
+sudo apt --fix-broken install
+
+- Conhecendo o comando DPKG
+
+O DPKG é uma ferramenta utilizada para instalar, remover e administrar pacotes .deb.
+
+Diferentemente do APT, ele não resolve automaticamente todas as dependências necessárias.
+
+Principais comandos:
+
+Instalar um pacote:
+sudo dpkg --install programa.deb
+
+Remover um pacote:
+sudo dpkg --remove nome-do-pacote
+
+Consultar pacotes instalados:
+dpkg -l
+
+Verificar informações de um pacote:
+dpkg -s nome-do-pacote
+
+- Conhecendo os comandos CD, LS e CLEAR
+
+Esses comandos são fundamentais para trabalhar com arquivos e diretórios pelo terminal.
+
+Comando	Função
+cd	Acessa diretórios
+cd ..	Volta um diretório
+cd ~	Acessa a pasta pessoal
+ls	Lista arquivos e pastas
+ls -l	Lista arquivos com detalhes
+ls -la	Mostra também arquivos ocultos
+clear	Limpa a tela do terminal
+
+Exemplo:
+cd ~/Downloads
+
+O comando acessa a pasta Downloads do usuário.
+ls -la
+
+Mostra todos os arquivos e diretórios, incluindo os ocultos.
+
+- Conhecendo os comandos APT CLEAN e AUTOREMOVE
+
+Esses comandos ajudam a manter o sistema organizado e liberar espaço em disco.
+
+APT CLEAN
+
+Remove os arquivos de pacotes baixados e armazenados no cache local.
+sudo apt clean
+
+APT AUTOREMOVE
+
+Remove pacotes instalados automaticamente como dependências que não são mais necessários.
+sudo apt autoremove
+
+Antes de confirmar a remoção, confira a lista de pacotes apresentada pelo sistema.
+
+- Atividade prática: instalação e gerenciamento de programas
+
+Agora vamos praticar os conhecimentos diretamente no Linux Mint 22.3 Zena.
+
+Execute os comandos na seguinte ordem:
+Exercício prático
+Etapa 1 – Atualizar os pacotes
+sudo apt update
+
+Etapa 2 – Pesquisar o htop
+apt search htop
+
+Etapa 3 – Instalar o htop
+sudo apt install htop -y
+
+Etapa 4 – Executar o htop
+htop
+
+Etapa 5 – Verificar o pacote instalado
+dpkg -l htop
+
+Etapa 6 – Remover o htop
+sudo apt remove htop
+
+Etapa 7 – Limpar dependências desnecessárias
+sudo apt autoremove
