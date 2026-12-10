@@ -1,0 +1,168 @@
+Referência Global (Globbing) no Linux
+
+No Linux, existem caracteres especiais que permitem selecionar vários arquivos ou diretórios sem precisar digitar cada nome individualmente.
+Esses caracteres são conhecidos como caracteres curinga (wildcards) e fazem parte de um recurso chamado Globbing.
+Eles são muito utilizados no terminal para localizar, listar, copiar e remover arquivos.
+
+Vamos conhecer os principais: *, ?, [] e {}.
+
+- Asterisco (*) — representar vários caracteres
+
+O asterisco é utilizado para representar qualquer sequência de caracteres, inclusive uma sequência vazia.
+
+Imagine que você tenha estes arquivos em um diretório:
+arquivo1.txt
+arquivo2.txt
+arquivo3.txt
+imagem.png
+documento.pdf
+
+Se executar:
+ls *
+
+O Linux exibirá os arquivos e diretórios correspondentes ao padrão *.
+
+Agora imagine que deseja visualizar somente os arquivos com extensão .txt:
+ls *.txt
+
+O resultado será:
+arquivo1.txt
+arquivo2.txt
+arquivo3.txt
+
+Outro exemplo:
+ls arquivo*
+
+Esse comando encontra todos os nomes que começam com arquivo.
+
+Também podemos utilizar o asterisco no meio do nome:
+ls *1*
+
+Isso encontra nomes que possuem o número 1 em qualquer posição.
+
+Resumindo: o * representa zero ou mais caracteres.
+
+- Interrogação (?) — representar um único caractere
+
+O símbolo ? funciona de maneira semelhante ao asterisco, mas existe uma diferença importante.
+Ele representa exatamente um caractere.
+
+Imagine que você tenha:
+casa1.txt
+casa2.txt
+casa3.txt
+casa10.txt
+
+Se executar:
+ls casa?.txt
+
+O resultado será:
+casa1.txt
+casa2.txt
+casa3.txt
+
+O arquivo casa10.txt não aparece porque possui dois caracteres depois de casa.
+
+Outro exemplo:
+ls arquivo?.pdf
+
+Esse comando procura arquivos com o nome arquivo, seguido de exatamente um caractere e da extensão .pdf.
+
+Resumindo: o ? representa exatamente um caractere.
+
+- Colchetes [] — selecionar caracteres específicos
+
+Os colchetes permitem definir quais caracteres podem ocupar determinada posição do nome.
+
+Imagine os seguintes arquivos:
+arquivo1.txt
+arquivo2.txt
+arquivo3.txt
+arquivo4.txt
+arquivo5.txt
+
+Se executar:
+ls arquivo[123].txt
+
+O terminal exibirá:
+arquivo1.txt
+arquivo2.txt
+arquivo3.txt
+
+Isso acontece porque o padrão permite apenas os caracteres 1, 2 ou 3 naquela posição.
+
+Também podemos utilizar intervalos.
+
+Por exemplo:
+ls arquivo[1-5].txt
+
+Esse comando procura arquivos numerados de 1 até 5.
+
+Podemos utilizar letras:
+ls arquivo[a-z].txt
+
+Esse padrão procura nomes que tenham uma letra minúscula de a até z naquela posição.
+
+Também é possível negar um conjunto de caracteres utilizando ! logo após o colchete de abertura:
+ls arquivo[!12].txt
+
+Esse padrão procura arquivos cuja posição indicada não seja ocupada por 1 ou 2.
+
+Resumindo: os colchetes permitem selecionar um caractere entre várias possibilidades.
+
+- Chaves  — expansão de sequências e combinações
+
+As chaves possuem uma função um pouco diferente dos outros caracteres.
+
+No Bash, elas permitem criar várias palavras a partir de uma única expressão. Esse recurso é conhecido como Brace Expansion.
+
+Por exemplo:
+echo arquivo{1,2,3}.txt
+
+Resultado:
+arquivo1.txt arquivo2.txt arquivo3.txt
+
+Observe que o comando não está procurando arquivos existentes. Ele está expandindo a expressão em vários nomes.
+
+Isso é muito útil para criar diretórios.
+
+Imagine que você deseja criar três pastas:
+mkdir {Linux,Redes,Seguranca}
+
+O Bash expande a expressão e executa a criação dos três diretórios.
+
+Também podemos utilizar intervalos numéricos:
+echo arquivo{1..5}.txt
+
+Resultado:
+arquivo1.txt arquivo2.txt arquivo3.txt arquivo4.txt arquivo5.txt
+
+E intervalos de letras:
+echo {a..e}
+
+Resultado:
+a b c d e
+
+Combinando chaves com diretórios
+Imagine que você queira criar uma estrutura de estudos:
+mkdir -p Estudos/{Linux,Redes,Seguranca}
+
+O resultado será:
+Estudos/Linux/Redes/Seguranca/
+
+Você também pode criar várias subpastas:
+mkdir -p Estudos/{Linux/{Comandos,Permissoes},Redes/{TCP-IP,DNS}}
+
+Isso cria uma estrutura de diretórios organizada em uma única execução.
+
+Resumindo: as chaves permitem gerar várias combinações ou sequências de nomes.
+
+- Diferença entre os caracteres
+
+Caractere	                  Função	                                   Exemplo
+	   *                Zero ou mais caracteres                          *.txt
+    ?	           Exatamente um caractere	arquivo?                      .txt
+    []	       Um caractere entre opções	arquivo[123]                   .txt
+    {}	  Expande sequências e combinações	arquivo{1,2,3}               .txt
+
+Uma observação importante: *, ? e [] são padrões de correspondência de nomes. Já {} realiza uma expansão do Bash antes de executar o comando.
