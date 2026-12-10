@@ -1,0 +1,249 @@
+Manipulando diretórios no Linux
+
+Manipular diretórios é uma das habilidades mais importantes para quem está aprendendo Linux. Você vai utilizar esses comandos constantemente, 
+principalmente quando começar a trabalhar com servidores, administração de sistemas e cibersegurança.
+
+Vamos entender cada comando e aprender a utilizá-los na prática.
+
+- Pastas e diretórios são a mesma coisa?
+
+Sim! No uso cotidiano, os termos pasta e diretório representam praticamente a mesma coisa.
+A diferença está mais na terminologia. Pasta é um termo bastante utilizado em interfaces gráficas, enquanto diretório é o termo técnico utilizado em sistemas Linux.
+Por exemplo, quando você abre o gerenciador de arquivos do Ubuntu e entra em Documentos, está acessando um diretório.
+
+No Linux, os diretórios são organizados a partir de uma estrutura hierárquica que começa na raiz /.
+
+- Comando cd — navegar entre diretórios
+
+O comando cd significa Change Directory, ou seja, mudar de diretório.
+
+Ele permite navegar entre as pastas do sistema.
+
+Para entrar em uma pasta chamada Documentos:
+cd Documentos
+
+Para voltar um diretório:
+cd ..
+
+Para voltar diretamente ao diretório pessoal do usuário:
+cd ~
+
+Para acessar a raiz do sistema:
+cd /
+
+Também é possível acessar um caminho completo:
+cd /home/usuario/Documentos
+
+Uma informação importante: o Linux diferencia letras maiúsculas de minúsculas. Portanto, Documentos e documentos podem ser nomes de diretórios diferentes.
+
+- Comando pwd — descobrir onde você está
+
+O comando pwd significa Print Working Directory.
+
+Ele mostra o caminho completo do diretório em que você está trabalhando.
+
+Digite:
+pwd
+
+Exemplo de resultado:
+/home/usuario/Documentos
+
+Isso significa que você está dentro do diretório Documentos, localizado na pasta pessoal do usuário.
+
+Esse comando é muito útil quando você está navegando por vários diretórios e perde a referência de onde está.
+
+- Comando mkdir — criar diretórios
+
+O comando mkdir significa Make Directory, ou seja, criar diretório.
+
+Para criar uma pasta chamada Estudos:
+mkdir Estudos
+
+Para criar várias pastas ao mesmo tempo:
+mkdir Linux Redes Segurança
+
+Isso criará três diretórios: Linux, Redes e Segurança.
+Utilizando o parâmetro -p
+O parâmetro -p permite criar diretórios dentro de outros diretórios, mesmo que as pastas intermediárias ainda não existam.
+
+Por exemplo:
+mkdir -p Estudos/Linux/Comandos
+
+Esse comando cria toda a estrutura:
+Estudos/
+└── Linux/
+    └── Comandos/
+
+Sem o parâmetro -p, o comando pode apresentar erro caso os diretórios intermediários não existam.
+
+Esse recurso é muito útil para organizar projetos e ambientes de estudo.
+
+- Comando rmdir — apagar diretórios vazios
+
+O comando rmdir é utilizado para remover diretórios vazios.
+
+Exemplo:
+rmdir Estudos
+
+Se a pasta estiver vazia, será removida.
+
+Mas, se existir algum arquivo ou outra pasta dentro dela, o Linux não permitirá a remoção.
+
+Isso acontece porque o rmdir foi desenvolvido especificamente para remover diretórios vazios.
+- Comando rm — remover arquivos e diretórios
+
+O comando rm significa Remove e é utilizado para excluir arquivos.
+
+Para apagar um arquivo:
+rm arquivo.txt
+
+Para apagar vários arquivos:
+rm arquivo1.txt arquivo2.txt
+
+Mas também podemos utilizar parâmetros para remover diretórios.
+Parâmetro -r
+O parâmetro -r significa recursive.
+
+Ele permite apagar diretórios e todo o conteúdo que estiver dentro deles.
+rm -r Estudos
+
+Isso remove a pasta Estudos, incluindo os arquivos e subdiretórios existentes dentro dela.
+Parâmetro -f
+O parâmetro -f significa force, ou seja, forçar.
+
+Ele tenta remover os arquivos sem solicitar confirmação e ignora determinados avisos de arquivos inexistentes.
+
+Exemplo:
+rm -f arquivo.txt
+
+Comando rm -rf
+Agora juntando os dois parâmetros:
+rm -rf Estudos
+
+Esse comando remove a pasta Estudos e todo o seu conteúdo sem pedir confirmação.
+Atenção
+Tenha muito cuidado com rm -rf. Uma utilização incorreta pode apagar arquivos importantes do sistema ou seus documentos pessoais. Antes de executar, confira sempre 
+o caminho com pwd e o conteúdo com ls.
+Parâmetro -i
+O parâmetro -i significa interactive.
+
+Ele solicita confirmação antes de remover cada arquivo.
+rm -i arquivo.txt
+
+O terminal perguntará se você deseja realmente excluir o arquivo.
+Parâmetro -I
+O parâmetro -I também solicita confirmação, mas de maneira menos insistente: normalmente apresenta uma única confirmação quando você tenta remover muitos arquivos ou uma remoção recursiva.
+
+Exemplo:
+rm -I -r Estudos
+
+É uma alternativa mais prática quando você deseja uma confirmação antes de uma exclusão maior.
+
+- Parâmetro --help — consultar a ajuda dos comandos
+
+O Linux possui uma opção muito útil para descobrir como utilizar os comandos: --help.
+
+Por exemplo:
+mkdir --help
+
+O terminal mostrará informações sobre o comando mkdir, seus parâmetros e exemplos de utilização.
+
+Você também pode consultar:
+cd --help
+ls --help
+rm --help
+
+Nem todos os comandos implementam --help da mesma maneira. Alguns, como cd, são comandos internos do Bash e podem apresentar a ajuda por meio de:
+help cd
+
+- Comando man — consultar o manual do Linux
+
+O comando man significa Manual.
+
+Ele permite acessar documentações completas sobre comandos e ferramentas do Linux.
+
+Por exemplo:
+man mkdir
+
+Você verá informações detalhadas sobre o comando, incluindo sua finalidade, parâmetros e funcionamento.
+
+Dentro do manual, existem algumas teclas importantes:
+
+Q para sair do manual.
+
+Espaço para avançar uma página.
+
+B para voltar uma página.
+
+/palavra para pesquisar uma palavra dentro do manual.
+
+N para encontrar a próxima ocorrência da pesquisa.
+
+O man é muito importante porque permite consultar a documentação diretamente pelo terminal, sem precisar abrir um navegador.
+
+- Comando history — visualizar o histórico
+
+O comando history mostra os comandos que você executou anteriormente no terminal.
+
+Digite:
+history
+
+O Linux apresentará uma lista numerada dos comandos utilizados.
+
+Por exemplo:
+1  pwd
+2  ls
+3  cd Documentos
+4  mkdir Estudos
+5  history
+
+Você também pode visualizar os últimos comandos:
+history 10
+
+Isso mostra os dez comandos mais recentes.
+
+Outra funcionalidade interessante é executar novamente um comando pelo número apresentado no histórico:
+!3
+
+Nesse exemplo, o Bash executará novamente o terceiro comando do histórico atual.
+
+Tenha cuidado ao reutilizar comandos antigos, principalmente aqueles que apagam arquivos ou modificam configurações.
+
+- Comando alias — criar atalhos personalizados
+
+O comando alias permite criar apelidos para comandos.
+
+Imagine que você utiliza frequentemente:
+ls -lah
+
+Você pode criar um atalho chamado ll:
+alias ll='ls -lah'
+
+Agora, basta digitar:
+ll
+
+E o Linux executará ls -lah.
+
+Outro exemplo:
+alias atualizar='sudo apt update'
+
+Agora, quando digitar:
+atualizar
+
+O terminal executará o comando correspondente.
+
+Para visualizar os aliases configurados:
+alias
+
+Para remover um alias:
+unalias ll
+
+Importante: os aliases criados diretamente no terminal normalmente deixam de existir quando a sessão do Bash termina.
+
+Se quiser mantê-los permanentemente, você pode adicioná-los ao arquivo:
+nano ~/.bashrc
+
+Coloque seus aliases no final do arquivo, salve e depois execute:
+source ~/.bashrc
+
+Assim, eles estarão disponíveis nas próximas sessões do terminal.
