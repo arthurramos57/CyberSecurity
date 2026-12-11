@@ -70,9 +70,7 @@ Por exemplo:
 mkdir -p Estudos/Linux/Comandos
 
 Esse comando cria toda a estrutura:
-Estudos/
-└── Linux/
-    └── Comandos/
+Estudos/Linux/Comandos/
 
 Sem o parâmetro -p, o comando pode apresentar erro caso os diretórios intermediários não existam.
 
