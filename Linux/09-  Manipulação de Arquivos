@@ -1,0 +1,237 @@
+Manipulação de Arquivos no Linux
+
+A manipulação de arquivos é uma das habilidades fundamentais para quem deseja dominar o Linux. 
+Você precisa saber visualizar, copiar, mover, renomear, criar e excluir arquivos diretamente pelo terminal.
+Esses conhecimentos serão importantes quando você começar a trabalhar com servidores Linux, administração de sistemas e, futuramente, Pentest e Red Team.
+
+Vamos estudar os principais comandos.
+
+- Comando cat — visualizar o conteúdo de arquivos
+
+O comando cat vem de concatenate (concatenar).
+Ele é utilizado principalmente para exibir o conteúdo de arquivos diretamente no terminal.
+Imagine que você tenha um arquivo chamado anotacoes.txt.
+
+Para visualizar seu conteúdo, execute:
+
+cat anotacoes.txt
+
+O terminal exibirá todo o conteúdo do arquivo.
+
+Também podemos criar um arquivo utilizando o cat:
+
+cat > anotacoes.txt
+
+Depois de executar, escreva o conteúdo desejado. Para finalizar e salvar, pressione Ctrl + D.
+
+Atenção: o operador > sobrescreve o conteúdo caso o arquivo já exista.
+
+Se quiser adicionar conteúdo sem apagar o que já existe, utilize >>:
+
+cat >> anotacoes.txt
+
+Outra possibilidade é visualizar vários arquivos de uma só vez:
+
+cat arquivo1.txt arquivo2.txt
+
+O terminal exibirá o conteúdo dos dois arquivos em sequência.
+
+- Comando less — visualizar arquivos por páginas
+
+Imagine que você precisa abrir um arquivo com 5.000 linhas.
+Se utilizar cat, todo o conteúdo será enviado diretamente ao terminal, dificultando a leitura.
+É justamente para situações assim que existe o comando less.
+Ele permite visualizar arquivos por partes, avançando e voltando pelo conteúdo.
+
+Exemplo:
+
+less anotacoes.txt
+
+Dentro do less, você pode utilizar algumas teclas:
+
+Espaço: avançar uma página.
+
+B: voltar uma página.
+
+Seta para baixo: avançar uma linha.
+
+Seta para cima: voltar uma linha.
+
+/palavra: pesquisar uma palavra.
+
+N: encontrar a próxima ocorrência.
+
+Q: sair do visualizador.
+
+O less é muito utilizado para consultar arquivos de registros, configurações e documentações extensas.
+
+Por exemplo:
+
+less /var/log/syslog
+
+Esse comando permite consultar o arquivo de registros do sistema, caso ele exista na sua distribuição.
+
+- Comando cp — copiar arquivos
+
+O comando cp significa Copy, ou seja, copiar.
+
+Ele permite duplicar arquivos e diretórios.
+
+Para copiar um arquivo:
+
+cp anotacoes.txt backup.txt
+
+Isso cria uma cópia chamada backup.txt.
+
+Para copiar um arquivo para outro diretório:
+
+cp anotacoes.txt ~/Documentos/
+
+Para copiar vários arquivos de uma vez:
+
+cp arquivo1.txt arquivo2.txt ~/Documentos/
+
+Copiando diretórios
+
+Por padrão, o cp não copia diretórios completos.
+Para isso, utilizamos o parâmetro -r, que significa recursive.
+
+Exemplo:
+
+cp -r Estudos Backup
+
+Esse comando copia o diretório Estudos e seu conteúdo para um diretório chamado Backup.
+
+Uma opção interessante é o parâmetro -i:
+
+cp -i anotacoes.txt backup.txt
+
+Ele solicita confirmação antes de sobrescrever um arquivo de destino existente.
+
+- Comando mv — mover e renomear arquivos
+
+O comando mv significa Move.
+
+Ele serve para mover arquivos entre diretórios e também para renomeá-los.
+
+Para renomear um arquivo:
+
+mv anotacoes.txt estudos.txt
+
+Agora o arquivo terá o nome estudos.txt.
+
+Para mover um arquivo:
+
+mv estudos.txt ~/Documentos/
+
+O arquivo será transferido para o diretório Documentos.
+
+Também podemos mover e renomear ao mesmo tempo:
+
+mv estudos.txt ~/Documentos/linux.txt
+
+Nesse caso, o arquivo será movido para Documentos e passará a se chamar linux.txt.
+
+Atenção: se já existir um arquivo com o mesmo nome no destino, o mv poderá sobrescrevê-lo. Para solicitar confirmação, utilize:
+
+mv -i arquivo.txt ~/Documentos/
+
+- Comando mkdir — criar diretórios
+
+Você já estudou o mkdir na aula de manipulação de diretórios, mas ele também faz parte da organização de arquivos.
+
+Ele cria diretórios onde você poderá armazenar seus documentos.
+
+Exemplo:
+
+mkdir Projetos
+
+Para criar vários diretórios:
+
+mkdir Linux Redes Seguranca
+
+Para criar uma estrutura completa:
+
+mkdir -p Estudos/Linux/Comandos
+
+O parâmetro -p cria também os diretórios intermediários que ainda não existem.
+
+- Comando rm — remover arquivos
+
+O comando rm significa Remove.
+
+Ele é utilizado para excluir arquivos e diretórios.
+
+Para remover um arquivo:
+
+rm anotacoes.txt
+
+Para remover vários arquivos:
+
+rm arquivo1.txt arquivo2.txt
+
+Para solicitar confirmação antes da exclusão:
+
+rm -i anotacoes.txt
+
+Para remover um diretório e todo o seu conteúdo:
+
+rm -r Projetos
+
+E para forçar a remoção sem solicitar confirmação:
+
+rm -rf Projetos
+
+Cuidado
+O rm -rf pode excluir grandes quantidades de dados rapidamente. Antes de executá-lo, confira o diretório atual com pwd e verifique os arquivos com ls. 
+Não execute comandos de remoção sem entender exatamente o caminho utilizado.
+
+- Diferença entre cat e tac
+
+Essa é uma diferença simples, mas interessante.
+
+O comando cat apresenta as linhas na ordem normal, começando pela primeira linha do arquivo.
+Já o comando tac apresenta as linhas na ordem inversa, começando pela última linha.
+
+Imagine que seu arquivo nomes.txt tenha o seguinte conteúdo:
+
+Arthur
+João
+Pedro
+Carlos
+
+Utilizando:
+
+cat nomes.txt
+
+Resultado:
+
+Arthur
+João
+Pedro
+Carlos
+
+Agora utilizando:
+
+tac nomes.txt
+
+Resultado:
+Carlos
+Pedro
+João
+Arthur
+
+Perceba que o tac inverte a ordem das linhas.
+Uma curiosidade: tac é justamente cat escrito ao contrário.
+Ele pode ser útil para analisar arquivos de registros quando você deseja visualizar primeiro as últimas linhas.
+
+- Diferença entre os comandos
+
+Comando	                               Função
+  cat	                       Exibe e concatena arquivos
+  less	                    Visualiza arquivos por páginas
+  tac	                      Exibe as linhas na ordem inversa
+  cp	                        Copia arquivos e diretórios
+  mv	                         Move e renomeia arquivos
+ mkdir	                           Cria diretórios
+v rm	                        Remove arquivos e diretórios
