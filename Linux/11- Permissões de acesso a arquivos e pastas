@@ -1,0 +1,201 @@
+Permissões de acesso a arquivos e pastas no Linux
+
+As permissões são um dos conceitos mais importantes do Linux. Elas determinam quem pode acessar, visualizar, modificar ou executar arquivos e diretórios.
+Esse conhecimento é essencial para quem deseja trabalhar com administração de sistemas, servidores Linux, cibersegurança e Pentest.
+
+Vamos entender como funcionam as permissões.
+
+- O que são permissões no Linux?
+
+No Linux, cada arquivo ou diretório possui permissões que controlam o acesso de três categorias de usuários:
+
+Proprietário (Owner): é o usuário dono do arquivo ou diretório.
+
+Grupo (Group): são os usuários que pertencem ao grupo associado ao arquivo ou diretório.
+
+Outros (Others): são todos os demais usuários do sistema que não são o proprietário nem fazem parte do grupo associado.
+
+Essas permissões determinam quais operações cada categoria pode realizar.
+
+- Entendendo a representação drwxr-xr-x
+
+Quando você executa:
+
+ls -l
+
+O Linux apresenta informações detalhadas sobre arquivos e diretórios.
+
+Imagine este resultado:
+
+drwxr-xr-x 2 root root 4096 Fev 12 11:51 Musica
+
+Vamos entender cada informação.
+
+d rwx r-x r-x
+
+A primeira posição indica o tipo de arquivo.
+
+As próximas nove posições representam as permissões de acesso.
+
+A organização é dividida em três grupos de três caracteres:
+d        | rwx        | r-x       | r-x
+                                   Outros
+                       Grupo
+       Proprietário
+
+Nesse exemplo:
+
+O proprietário possui leitura, escrita e execução.
+O grupo possui leitura e execução.
+Outros usuários também possuem leitura e execução.
+
+- Tipos de arquivos no Linux
+
+O primeiro caractere da representação indica o tipo de arquivo ou objeto.
+
+d = Diretório
+
+Representa uma pasta.
+
+Exemplo:
+
+drwxr-xr-x
+
+- = Arquivo comum
+
+Representa arquivos como documentos, imagens, vídeos e scripts.
+
+Exemplo:
+
+-rw-r--r--
+
+c = Dispositivo de caracteres
+
+Representa dispositivos que trabalham com dados em fluxo de caracteres, como alguns dispositivos de terminal.
+
+b = Dispositivo de bloco
+
+Representa dispositivos que trabalham com dados em blocos, como dispositivos de armazenamento.
+
+l = Link simbólico
+
+Representa um link que aponta para outro arquivo ou diretório.
+
+Exemplo:
+
+lrwxrwxrwx
+
+Esses são alguns dos tipos mais comuns que você encontrará ao utilizar o comando ls -l.
+
+- O significado de r, w e x
+
+Agora vamos entender as três permissões fundamentais do Linux.
+
+r = Read (Leitura)
+
+Permite visualizar ou ler o conteúdo de um arquivo.
+
+Em diretórios, permite listar os nomes dos itens existentes, desde que também haja permissão de acesso (x).
+
+w = Write (Escrita)
+
+Permite modificar o conteúdo de um arquivo.
+
+Em diretórios, permite criar, remover e renomear entradas dentro deles, desde que também exista permissão de execução (x).
+
+x = Execute (Execução)
+
+Em arquivos, permite executar o arquivo como um programa ou script, desde que ele seja executável e seu conteúdo seja compatível.
+
+Em diretórios, permite acessar e atravessar o diretório para chegar aos arquivos e subdiretórios existentes nele.
+
+- = Sem permissão
+
+O hífen indica que aquela permissão não foi concedida.
+
+Por exemplo:
+
+r-x
+
+Significa que o usuário pode ler e executar, mas não pode escrever.
+
+- Entendendo um exemplo completo
+
+Vamos analisar novamente:
+
+drwxr-xr-x 2 root root 4096 Fev 12 11:51 Musica
+
+Cada informação possui um significado:
+
+Permissões: drwxr-xr-x
+
+Quantidade de links: 2
+
+Proprietário: root
+
+Grupo: root
+
+Tamanho: 4096 bytes
+
+Data e horário: Fev 12 11:51
+
+Nome: Musica
+
+Nesse caso, o diretório Música pertence ao usuário root e ao grupo root.
+O proprietário possui todas as permissões, enquanto os integrantes do grupo e os demais usuários possuem leitura e execução.
+O número 2 representa a quantidade de links físicos associados ao diretório. Em diretórios, esse número geralmente inclui a própria entrada . 
+e a entrada .., além de variar conforme a estrutura de subdiretórios.
+
+- Como visualizar as permissões de arquivos?
+
+O comando utilizado é:
+
+ls -l
+
+Para visualizar também os arquivos ocultos:
+
+ls -la
+
+Para consultar um arquivo específico:
+
+ls -l arquivo.txt
+
+Exemplo:
+
+-rw-r--r-- 1 usuario usuario 1200 Dez 12 10:30 arquivo.txt
+
+Nesse exemplo, o proprietário pode ler e modificar o arquivo, enquanto o grupo e os outros usuários podem somente ler.
+
+- Como interpretar as permissões na prática?
+
+Imagine que você tenha estas três situações:
+
+Primeira situação:
+
+-rwx------
+
+O proprietário pode ler, modificar e executar o arquivo.
+O grupo e os outros usuários não possuem permissões.
+
+Segunda situação:
+
+-rw-r--r--
+
+O proprietário pode ler e modificar.
+O grupo e os outros usuários podem apenas ler.
+
+Terceira situação:
+
+-rwxr-xr-x
+
+O proprietário pode ler, modificar e executar.
+O grupo e os outros usuários podem ler e executar, mas não modificar.
+
+- Por que as permissões são importantes para cibersegurança?
+
+Imagine que um servidor Linux possui um arquivo com informações importantes.
+Se todos os usuários tiverem permissão de escrita nesse arquivo, alguém sem autorização poderá modificá-lo.
+Isso pode representar um problema de segurança.
+Por isso, as permissões ajudam a proteger arquivos, configurações, scripts e informações importantes.
+Em atividades de Pentest, analisar permissões pode ajudar a identificar configurações inadequadas e possíveis caminhos de escalonamento de privilégios.
+Por exemplo, um arquivo sensível com permissões muito abertas merece investigação.
