@@ -1,0 +1,235 @@
+Comando chmod — alterar permissões de arquivos e diretórios no Linux
+
+O comando chmod é utilizado para modificar as permissões de acesso de arquivos e diretórios no Linux.
+O nome vem de Change Mode (alterar modo).
+Com ele, você consegue definir quem pode ler, modificar ou executar determinado arquivo ou acessar um diretório.
+Esse comando é muito importante para administração de sistemas e cibersegurança, pois permite controlar o acesso aos recursos do sistema.
+
+- Sintaxe do comando chmod
+
+A sintaxe básica é:
+chmod [permissões] [arquivo ou diretório]
+
+Exemplo:
+
+chmod 755 arquivo.txt
+
+Nesse caso, estamos definindo as permissões do arquivo utilizando o sistema octal, que vamos estudar agora.
+
+- Entendendo o sistema de permissões octal
+
+No Linux, podemos representar as permissões utilizando números.
+
+Cada permissão possui um valor:
+
+Permissão	Significado	Valor
+
+r	Leitura (Read)	4
+w	Escrita (Write)	2
+x	Execução (Execute)	1
+-	Sem permissão	0
+
+O sistema octal utiliza a soma desses valores para representar as permissões.
+
+Cada conjunto de três permissões representa uma categoria: proprietário, grupo e outros.
+
+- Como funciona a conversão para números?
+
+Vamos entender como transformar rwx em números.
+Cada permissão pode ser representada por um bit:
+
+- 1 significa que a permissão está ativada.
+- 0 significa que a permissão está desativada.
+
+Observe os exemplos.
+
+Somente execução:
+
+--x
+
+001 = 1
+
+O usuário pode executar, mas não pode ler nem escrever.
+
+Somente escrita:
+
+-w-
+
+010 = 2
+
+O usuário pode escrever, mas não pode ler nem executar.
+
+Somente leitura:
+
+r--
+
+100 = 4
+
+O usuário pode ler, mas não pode escrever nem executar.
+
+Leitura e escrita:
+
+rw-
+
+110 = 4 + 2 = 6
+
+O usuário pode ler e modificar.
+
+Leitura e execução:
+
+r-x
+
+101 = 4 + 1 = 5
+
+O usuário pode ler e executar.
+
+Leitura, escrita e execução:
+
+rwx
+
+111 = 4 + 2 + 1 = 7
+
+O usuário possui todas as permissões.
+
+- Como funcionam os três números do chmod?
+
+Agora vem uma das partes mais importantes.
+Quando você utiliza um comando como:
+
+chmod 766 arquivo.txt
+
+Os três números representam:
+
+7              6                 6
+          
+                              Outros
+              Grupo
+Proprietário
+
+O primeiro número define as permissões do proprietário.
+O segundo define as permissões do grupo.
+O terceiro define as permissões dos outros usuários.
+
+Exemplo: chmod 766
+
+Vamos converter cada número:
+
+7 = rwx
+6 = rw-
+6 = rw-
+
+Portanto:
+
+rwx rw- rw-
+
+Isso significa que:
+
+O proprietário pode ler, escrever e executar.
+O grupo pode ler e escrever.
+Os outros usuários também podem ler e escrever.
+
+Exemplo: chmod 640
+
+Agora vamos analisar:
+
+6 = rw-
+4 = r--
+0 = ---
+
+Resultado:
+
+rw- r-- ---
+
+Isso significa que:
+
+O proprietário pode ler e escrever.
+O grupo pode somente ler.
+Os outros usuários não possuem nenhuma permissão.
+Esse tipo de configuração pode ser interessante para arquivos que precisam ser acessados pelo proprietário e consultados por integrantes do grupo, sem acesso para os demais usuários.
+
+- Outros exemplos importantes de permissões
+
+chmod 777
+
+chmod 777 arquivo.txt
+
+Resultado:
+
+rwx rwx rwx
+
+Todos os usuários podem ler, escrever e executar.
+É uma permissão muito aberta e geralmente deve ser evitada em arquivos importantes.
+
+chmod 755
+
+chmod 755 script.sh
+
+Resultado:
+
+rwx r-x r-x
+
+O proprietário possui todas as permissões. Grupo e outros podem ler e executar.
+É uma configuração bastante comum para scripts e diretórios que precisam ser acessíveis por outros usuários.
+
+chmod 644
+
+chmod 644 documento.txt
+
+Resultado:
+
+rw- r-- r--
+
+O proprietário pode ler e escrever. Grupo e outros podem somente ler.
+É uma configuração comum para documentos e arquivos que não precisam ser executados.
+
+chmod 600
+
+chmod 600 privado.txt
+
+Resultado:
+
+rw- --- ---
+
+Somente o proprietário pode ler e escrever.
+É uma configuração útil para arquivos privados, embora a segurança também dependa do proprietário, do diretório e de outros controles do sistema.
+
+- Como verificar se as permissões foram alteradas?
+
+Depois de executar um comando chmod, utilize:
+
+ls -l
+
+Por exemplo, suponha que você execute:
+
+chmod 640 arquivo.txt
+
+A listagem poderá apresentar:
+
+-rw-r----- 1 usuario usuario 1200 Dez 14 10:30 arquivo.txt
+
+Observe que as permissões agora correspondem ao número 640.
+
+Também é possível consultar as permissões em formato numérico com:
+
+stat -c "%a %n" arquivo.txt
+
+Resultado:
+
+640 arquivo.txt
+
+- Aplicando permissões em diretórios
+
+O chmod também funciona com diretórios.
+
+Por exemplo:
+
+chmod 755 Estudos
+
+Isso permite que o proprietário leia, escreva e acesse o diretório, enquanto grupo e outros podem ler e acessar.
+
+Para aplicar permissões em um diretório e em todo o seu conteúdo, existe a opção recursiva -R:
+
+chmod -R 755 Estudos
+
+Atenção: utilizar -R pode alterar as permissões de todos os arquivos e subdiretórios. Nem sempre é adequado aplicar a mesma permissão a tudo, 
+especialmente em diretórios que contêm arquivos privados ou executáveis.
