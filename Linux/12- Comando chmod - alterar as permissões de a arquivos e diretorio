@@ -22,12 +22,11 @@ No Linux, podemos representar as permissões utilizando números.
 
 Cada permissão possui um valor:
 
-Permissão	Significado	Valor
-
-r	Leitura (Read)	4
-w	Escrita (Write)	2
-x	Execução (Execute)	1
--	Sem permissão	0
+Permissão	                   Significado                 Valor
+   r	                  Leitura (Read)	         4
+   w	                  Escrita (Write)	         2
+   x	                 Execução (Execute)	         1
+   -	                   Sem permissão	         0
 
 O sistema octal utiliza a soma desses valores para representar as permissões.
 
