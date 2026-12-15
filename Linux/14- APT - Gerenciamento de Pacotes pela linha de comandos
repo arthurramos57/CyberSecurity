@@ -1,0 +1,145 @@
+APT — Gerenciamento de pacotes pela linha de comandos no Linux
+
+O APT (Advanced Package Tool) é o sistema de gerenciamento de pacotes utilizado em distribuições baseadas no Debian, como Ubuntu e Linux Mint.
+Ele permite instalar, atualizar, remover e administrar programas diretamente pelo terminal, sem precisar acessar uma loja de aplicativos ou baixar instaladores manualmente.
+Por exemplo, quando você instala o VLC, o navegador ou o htop pelo terminal, pode utilizar o APT para realizar essa instalação.
+Vamos entender os principais comandos.
+
+- apt-get update — Atualizar a lista de pacotes
+
+sudo apt-get update
+
+Esse comando atualiza a lista de pacotes disponíveis nos repositórios configurados no sistema.
+Importante: ele não atualiza os programas instalados. Apenas atualiza as informações sobre as versões disponíveis.
+Imagine que o sistema possui uma lista de programas e versões disponíveis. O update consulta os repositórios para verificar se existem informações novas.
+
+- apt-cdrom add — Adicionar repositório de CD-ROM
+
+sudo apt-cdrom add
+
+Esse comando permite adicionar um CD-ROM ou DVD de instalação como fonte de pacotes para o APT.
+Era mais utilizado quando distribuições Linux eram distribuídas em mídias físicas.
+Atualmente, é pouco utilizado porque a maioria dos usuários instala programas diretamente pela internet.
+
+- apt-get install — Instalar programas
+
+sudo apt-get install nome_do_pacote
+
+Esse comando instala um programa ou pacote no Linux.
+
+Exemplo:
+
+sudo apt-get install htop
+
+O sistema irá procurar o pacote htop nos repositórios e realizar a instalação.
+Você também pode instalar vários programas de uma vez:
+
+sudo apt-get install htop git curl
+
+- apt-get remove — Remover programas
+
+sudo apt-get remove nome_do_pacote
+
+Remove um programa instalado no sistema, mas normalmente mantém seus arquivos de configuração.
+
+Exemplo:
+
+sudo apt-get remove htop
+
+O programa será removido, mas algumas configurações poderão permanecer no sistema.
+
+- apt-get clean — Limpar o cache de pacotes
+
+sudo apt-get clean
+
+Durante a instalação de programas, o APT baixa arquivos de pacotes e os armazena em cache.
+O comando clean remove os arquivos de pacotes baixados que ficam armazenados nesse cache.
+Isso ajuda a liberar espaço em disco.
+
+- apt-get autoclean — Limpar pacotes antigos
+
+sudo apt-get autoclean
+
+Remove do cache os arquivos de pacotes que não podem mais ser baixados dos repositórios configurados.
+
+Diferença entre clean e autoclean:
+
+clean: limpa todos os arquivos de pacotes armazenados em cache.
+
+autoclean: limpa apenas os arquivos de pacotes que não podem mais ser baixados.
+
+- apt-get autoremove — Remover dependências desnecessárias
+
+sudo apt-get autoremove
+
+Quando você instala um programa, ele pode precisar de outros pacotes para funcionar. Esses pacotes são chamados de dependências.
+Quando o programa é removido, algumas dependências podem deixar de ser necessárias.
+O autoremove identifica e remove pacotes que foram instalados automaticamente e que o sistema considera não mais necessários.
+É uma forma de liberar espaço e manter o sistema organizado.
+
+- apt-get -d — Apenas baixar pacotes
+
+sudo apt-get -d install nome_do_pacote
+
+A opção -d significa download only.
+Ela baixa os arquivos necessários para a instalação, mas não instala o programa.
+
+Exemplo:
+
+sudo apt-get -d install htop
+
+Pode ser útil quando você deseja baixar os pacotes antes de realizar a instalação.
+
+- apt-get -f install — Corrigir dependências
+
+sudo apt-get -f install
+
+A opção -f significa fix broken.
+Ela tenta corrigir problemas de dependências no sistema.
+Imagine que você tentou instalar um programa, mas a instalação foi interrompida porque faltava uma dependência.
+O comando tenta resolver essas dependências pendentes.
+É bastante útil quando uma instalação apresenta erros relacionados a pacotes.
+
+- apt-get --purge remove — Remover programa e configurações
+
+sudo apt-get --purge remove nome_do_pacote
+
+Esse comando remove um programa e também seus arquivos de configuração gerenciados pelo sistema de pacotes.
+
+Diferença:
+
+                  Comando                              O que faz
+               apt-get remove            Remove o programa, mantendo configurações.
+
+               apt-get --purge                           remove
+
+Remove o programa e suas configurações gerenciadas pelo pacote.
+sso não significa necessariamente apagar todos os arquivos pessoais que o programa possa ter criado.
+
+- apt-get upgrade — Atualizar programas instalados
+
+sudo apt-get upgrade
+
+Atualiza os pacotes instalados para as versões mais recentes disponíveis nos repositórios, respeitando as regras de atualização do comando.
+
+Normalmente, você utiliza primeiro:
+
+sudo apt-get update
+
+E depois:
+
+sudo apt-get upgrade
+
+O primeiro atualiza a lista de versões disponíveis; o segundo atualiza os programas instalados.
+
+- apt-get -u dist-upgrade — Atualização inteligente da distribuição
+
+sudo apt-get -u dist-upgrade
+
+O dist-upgrade realiza uma atualização mais abrangente do sistema.
+Diferentemente do upgrade, ele pode instalar novas dependências e remover pacotes instalados quando isso for necessário para concluir a atualização.
+
+A opção -u mostra os pacotes que serão atualizados.
+
+Atenção: como esse comando pode remover pacotes para resolver dependências, sempre confira a lista de alterações antes de confirmar.
+Ele não significa necessariamente atualizar o Ubuntu para uma nova versão principal. Para isso, existe um processo próprio de atualização da distribuição.
