@@ -1,0 +1,131 @@
+Gerenciamento de bibliotecas compartilhadas no Linux
+
+No Linux, muitos programas dependem de bibliotecas compartilhadas para funcionar corretamente.
+Uma biblioteca compartilhada é um conjunto de códigos e funções que podem ser utilizados por diferentes programas, evitando que cada 
+aplicação precise ter uma cópia de todas as funcionalidades que utiliza.
+Por exemplo, um programa pode precisar de uma biblioteca para trabalhar com gráficos, acessar arquivos ou realizar operações matemáticas.
+O Linux possui ferramentas para localizar, verificar e gerenciar essas bibliotecas. Vamos conhecer as principais.
+
+- O que são bibliotecas compartilhadas?
+
+Bibliotecas compartilhadas são arquivos que armazenam funções e recursos utilizados por diferentes programas.
+No Linux, geralmente possuem a extensão .so, que significa Shared Object.
+
+Exemplos:
+
+libc.so
+libm.so
+libpthread.so
+
+Algumas bibliotecas importantes:
+
+- libc: disponibiliza funções básicas do sistema, como operações com arquivos e memória.
+- libm: disponibiliza funções matemáticas.
+- libpthread: disponibiliza funções relacionadas a threads.
+
+Imagine que vários programas precisem utilizar as mesmas funções matemáticas. 
+Em vez de cada programa possuir uma cópia dessas funções, eles podem utilizar uma biblioteca compartilhada.
+
+Isso economiza espaço e facilita a manutenção do sistema.
+
+- Comando ldd — Verificar bibliotecas utilizadas por programas
+
+O comando ldd (List Dynamic Dependencies) permite verificar quais bibliotecas compartilhadas um programa utiliza.
+
+Sintaxe:
+
+ldd nome_do_programa
+
+Exemplo:
+
+ldd /bin/ls
+
+Esse comando mostra as bibliotecas das quais o executável ls depende para funcionar.
+
+O resultado pode ser semelhante a:
+
+linux-vdso.so.1
+libselinux.so.1
+libc.so.6
+/lib64/ld-linux-x86-64.so.2
+
+O resultado exato depende da distribuição e da arquitetura do sistema.
+Isso significa que o programa ls utiliza essas bibliotecas para executar determinadas operações.
+
+Quando utilizar?
+
+- Investigar quais bibliotecas um programa utiliza.
+- Identificar dependências.
+- Investigar erros relacionados a bibliotecas ausentes.
+- Entender como os programas Linux funcionam internamente.
+
+- ldd --version — Verificar a versão do ldd
+
+ldd --version
+
+Esse comando apresenta informações sobre a versão do ldd e, normalmente, também identifica a versão da biblioteca GNU C (glibc) associada à implementação utilizada.
+
+A glibc é uma das bibliotecas fundamentais do Linux, fornecendo funções essenciais utilizadas por muitos programas.
+
+- ldd -v — Exibir informações detalhadas
+
+ldd -v /bin/ls
+
+A opção -v significa verbose.
+Ela apresenta informações mais detalhadas sobre as dependências do programa, incluindo informações de versão das bibliotecas e requisitos de símbolos.
+É útil quando você precisa investigar problemas de compatibilidade entre programas e bibliotecas.
+
+- ld.so — Carregador dinâmico do Linux
+
+O ld.so é o carregador dinâmico de bibliotecas do Linux.
+Sua função é ajudar a carregar as bibliotecas compartilhadas necessárias quando um programa é iniciado.
+Imagine que você execute um programa pelo terminal:
+
+./meu_programa
+
+Se esse programa depender de bibliotecas compartilhadas, o carregador dinâmico será responsável por localizar e carregar essas bibliotecas na memória para que o programa consiga funcionar.
+
+De maneira simplificada, o processo funciona assim:
+
+1. Você executa um programa.
+2. O sistema identifica que ele precisa de determinadas bibliotecas.
+3. O carregador dinâmico procura essas bibliotecas nos locais configurados.
+4. As bibliotecas são carregadas na memória.
+5. O programa pode começar a funcionar.
+
+Importante: você não costuma executar ld.so manualmente no uso cotidiano. Ele trabalha nos bastidores do sistema.
+
+- ldconfig — Atualizar o cache de bibliotecas
+
+O comando ldconfig é responsável por atualizar os links necessários e o cache utilizado pelo carregador dinâmico para localizar bibliotecas compartilhadas.
+
+Sintaxe:
+
+sudo ldconfig
+
+Ele verifica os diretórios configurados para bibliotecas e atualiza as informações utilizadas pelo carregador dinâmico.
+Imagine que você instalou uma biblioteca nova no sistema. Em determinadas situações, pode ser necessário executar 
+ldconfig para atualizar o cache e permitir que o sistema reconheça essa biblioteca.
+
+É uma ferramenta importante para a administração de sistemas Linux.
+
+- ldconfig -p — Listar bibliotecas disponíveis no cache
+
+ldconfig -p
+
+A opção -p significa print cache.
+Esse comando apresenta a lista de bibliotecas compartilhadas registradas no cache do carregador dinâmico.
+
+O resultado pode conter informações como:
+
+libc.so.6
+libm.so.6
+libpthread.so.0
+libssl.so.3
+
+Para pesquisar uma biblioteca específica:
+
+ldconfig -p | grep libssl
+
+Esse comando filtra a lista e mostra apenas as entradas relacionadas à biblioteca libssl.
+É uma maneira prática de verificar se determinada biblioteca está registrada no cache.
